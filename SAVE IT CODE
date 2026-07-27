@@ -1,0 +1,2 @@
+chmod +x minecraft.sh
+./minecraft.sh
