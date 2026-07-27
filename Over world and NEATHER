@@ -1,0 +1,43 @@
+#!/bin/bash
+
+clear
+printf '\033[?25l'
+trap 'printf "\033[0m\033[?25h"; exit' INT TERM EXIT
+
+GREEN='\033[38;5;46m'
+LIME='\033[38;5;118m'
+DARK='\033[38;5;22m'
+RED='\033[38;5;196m'
+ORANGE='\033[38;5;202m'
+GOLD='\033[38;5;220m'
+RESET='\033[0m'
+
+clear
+
+printf "${GREEN}"
+printf '████████████████████████████████████████\n'
+printf '█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█\n' \
+  "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN"
+printf '█%s██%s█%s██%s█%s██%s█%s██%s█%s██%s█%s██%s█\n' \
+  "$LIME" "$GREEN" "$LIME" "$GREEN" "$LIME" "$GREEN" "$LIME" "$GREEN" "$LIME" "$GREEN" "$LIME" "$GREEN" "$LIME" "$GREEN"
+printf '█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█\n' \
+  "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN"
+printf '████████████████████████████████████████\n'
+
+printf "\n${GOLD}   OVERWORLD ABOVE${RESET}\n"
+printf "${GREEN}   grass, stone, ore, caves${RESET}\n\n"
+
+printf "${RED}"
+printf '████████████████████████████████████████\n'
+printf '█%s██%s█%s██%s█%s██%s█%s██%s█%s██%s█%s██%s█\n' \
+  "$ORANGE" "$RED" "$ORANGE" "$RED" "$ORANGE" "$RED" "$ORANGE" "$RED" "$ORANGE" "$RED" "$ORANGE" "$RED" "$ORANGE" "$RED"
+printf '█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█\n' \
+  "$DARK" "$RED" "$DARK" "$RED" "$DARK" "$RED" "$DARK" "$RED" "$DARK" "$RED" "$DARK" "$RED" "$DARK" "$RED"
+printf '█%s██%s█%s██%s█%s██%s█%s██%s█%s██%s█%s██%s█\n' \
+  "$ORANGE" "$RED" "$ORANGE" "$RED" "$ORANGE" "$RED" "$ORANGE" "$RED" "$ORANGE" "$RED" "$ORANGE" "$RED" "$ORANGE" "$RED"
+printf '████████████████████████████████████████\n'
+
+printf "\n${ORANGE}   THE NETHER BELOW${RESET}\n"
+printf "${RED}   lava, nether brick, fire, glow${RESET}\n"
+
+printf '\033[0m\033[?25h'
