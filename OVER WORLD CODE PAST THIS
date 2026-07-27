@@ -1,0 +1,36 @@
+#!/bin/bash
+
+clear
+printf '\033[?25l'   # hide cursor
+trap 'printf "\033[0m\033[?25h"; exit' INT TERM EXIT
+
+# Colours
+GREEN='\033[38;5;46m'
+LIME='\033[38;5;118m'
+DARK='\033[38;5;22m'
+YELLOW='\033[38;5;226m'
+CYAN='\033[38;5;51m'
+WHITE='\033[38;5;15m'
+RESET='\033[0m'
+
+for frame in {1..12}; do
+  clear
+
+  printf "${GREEN}"
+  printf '████████████████████████████████████████\n'
+  printf '█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█\n' \
+    "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN"
+  printf '█%s██%s█%s██%s█%s██%s█%s██%s█%s██%s█%s██%s█\n' \
+    "$LIME" "$GREEN" "$LIME" "$GREEN" "$LIME" "$GREEN" "$LIME" "$GREEN" "$LIME" "$GREEN" "$LIME" "$GREEN" "$LIME" "$GREEN"
+  printf '█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█%s▒▒%s█\n' \
+    "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN" "$DARK" "$GREEN"
+  printf '████████████████████████████████████████\n'
+
+  printf "\n${CYAN}   ✦ MINECRAFT TERMINAL ✦${RESET}\n"
+  printf "${WHITE}   mining mode: ${YELLOW}ONLINE${RESET}\n"
+  printf "${WHITE}   world seed:  ${YELLOW}%04d${RESET}\n" "$((RANDOM % 10000))"
+
+  sleep 0.15
+done
+
+printf '\033[0m\033[?25h'
